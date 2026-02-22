@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MaisonConnect – Domotique intelligente</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+:root{
+  --bg1:#0f2027;
+  --bg2:#203a43;
+  --bg3:#2c5364;
+  --card:#151922;
+  --accent:#4fd1c5;
+  --text:#ffffff;
+  --muted:#b5b5b5;
+}
+*{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial}
+body{
+  margin:0;
+  background:linear-gradient(135deg,var(--bg1),var(--bg2),var(--bg3));
+  color:var(--text);
+}
+.container{
+  max-width:1100px;
+  margin:auto;
+  padding:25px 15px 80px;
+}
+header{text-align:center;margin-bottom:35px}
+h1{margin:0;font-size:2.4rem}
+h1::before{content:"🏠 ";} /* emoji maison avant titre */
+.subtitle{color:var(--muted);margin-top:8px}
+.section{margin-top:40px}
+.packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.card{
+  background:var(--card);
+  border-radius:18px;
+  padding:22px;
+  box-shadow:0 10px 25px rgba(0,0,0,.4);
+}
+.price{
+  font-size:2.1rem;
+  color:var(--accent);
+  margin:8px 0;
+}
+ul{padding-left:18px;line-height:1.6}
+.option{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin:10px 0;
+}
+.counter{
+  display:flex;
+  gap:8px;
+  align-items:center;
+}
+.counter button{
+  width:32px;
+  height:32px;
+  border-radius:8px;
+  border:none;
+  font-size:18px;
+  background:var(--accent);
+  cursor:pointer;
+}
+.counter span{
+  min-width:25px;
+  text-align:center;
+}
+.total{
+  margin-top:20px;
+  font-size:1.2rem;
+  text-align:center;
+}
+.btn{
+  display:inline-block;
+  padding:12px;
+  border-radius:14px;
+  border:none;
+  background:var(--accent);
+  font-size:1rem;
+  font-weight:600;
+  cursor:pointer;
+  width:48%;
+  text-align:center;
+}
+.btn-container{
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:4%;
+  margin-top:10px;
+}
+.footer{
+  margin-top:60px;
+  text-align:center;
+  color:var(--muted);
+  font-size:.9rem;
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+<h1>MaisonConnect</h1>
+<div class="subtitle">Domotique intelligente – Sans abonnement – Installation professionnelle</div>
+</header>
+
+<section class="section">
+<h2>Nos Packs Domotique</h2>
+<div class="packs">
+
+<!-- Pack Essentiel -->
+<div class="card">
+<h3>Pack Volet Essentiel</h3>
+<div class="price">89 €</div>
+<ul>
+<li>1 module volet connecté Tuya</li>
+<li>Installation complète</li>
+<li>Application mobile</li>
+<li>Automatisations complètes</li>
+</ul>
+
+<div class="option">
+<span>Modules volet supplémentaires</span>
+<div class="counter">
+<button onclick="chg('v1',-1)">−</button>
+<span id="v1">0</span>
+<button onclick="chg('v1',1)">+</button>
+</div>
+</div>
+
+<div class="option">
+<span>Modules lumière</span>
+<div class="counter">
+<button onclick="chg('l1',-1)">−</button>
+<span id="l1">0</span>
+<button onclick="chg('l1',1)">+</button>
+</div>
+</div>
+
+<div class="option">
+<span>Tablette murale premium</span>
+<div class="counter">
+<button onclick="chg('t1',-1)">−</button>
+<span id="t1">0</span>
+<button onclick="chg('t1',1)">+</button>
+</div>
+</div>
+
+<div class="total">Total : <span id="tot1">89</span> €</div>
+<div class="btn-container">
+<button class="btn" onclick="pdf('Pack Volet Essentiel',89,'v1','l1','t1','tot1')">Télécharger devis</button>
+<a class="btn" href="mailto:contact@maisonconnect.fr?subject=Demande de devis Pack Volet Essentiel" style="text-decoration:none;color:white;">Contacter-nous</a>
+</div>
+</div>
+
+<!-- Pack Confort -->
+<div class="card">
+<h3>Pack Volets Confort</h3>
+<div class="price">229 €</div>
+<ul>
+<li>3 modules volets</li>
+<li>Installation complète</li>
+<li>Application mobile</li>
+<li>Automatisations complètes</li>
+</ul>
+
+<div class="option">
+<span>Modules volet supplémentaires</span>
+<div class="counter">
+<button onclick="chg('v2',-1)">−</button>
+<span id="v2">0</span>
+<button onclick="chg('v2',1)">+</button>
+</div>
+</div>
+
+<div class="option">
+<span>Modules lumière</span>
+<div class="counter">
+<button onclick="chg('l2',-1)">−</button>
+<span id="l2">0</span>
+<button onclick="chg('l2',1)">+</button>
+</div>
+</div>
+
+<div class="option">
+<span>Tablette murale premium</span>
+<div class="counter">
+<button onclick="chg('t2',-1)">−</button>
+<span id="t2">0</span>
+<button onclick="chg('t2',1)">+</button>
+</div>
+</div>
+
+<div class="total">Total : <span id="tot2">229</span> €</div>
+<div class="btn-container">
+<button class="btn" onclick="pdf('Pack Volets Confort',229,'v2','l2','t2','tot2')">Télécharger devis</button>
+<a class="btn" href="mailto:contact@maisonconnect.fr?subject=Demande de devis Pack Volets Confort" style="text-decoration:none;color:white;">Contacter-nous</a>
+</div>
+</div>
+
+<!-- Pack Maison Connectée -->
+<div class="card">
+<h3>Pack Maison Connectée</h3>
+<div class="price">349 €</div>
+<ul>
+<li>3 modules lumière</li>
+<li>2 modules volets</li>
+<li>Application mobile</li>
+<li>Automatisations complètes</li>
+</ul>
+
+<div class="option">
+<span>Modules volet supplémentaires</span>
+<div class="counter">
+<button onclick="chg('v3',-1)">−</button>
+<span id="v3">0</span>
+<button onclick="chg('v3',1)">+</button>
+</div>
+</div>
+
+<div class="option">
+<span>Modules lumière</span>
+<div class="counter">
+<button onclick="chg('l3',-1)">−</button>
+<span id="l3">0</span>
+<button onclick="chg('l3',1)">+</button>
+</div>
+</div>
+
+<div class="option">
+<span>Tablette murale premium</span>
+<div class="counter">
+<button onclick="chg('t3',-1)">−</button>
+<span id="t3">0</span>
+<button onclick="chg('t3',1)">+</button>
+</div>
+</div>
+
+<div class="total">Total : <span id="tot3">349</span> €</div>
+<div class="btn-container">
+<button class="btn" onclick="pdf('Pack Maison Connectée',349,'v3','l3','t3','tot3')">Télécharger devis</button>
+<a class="btn" href="mailto:contact@maisonconnect.fr?subject=Demande de devis Pack Maison Connectée" style="text-decoration:none;color:white;">Contacter-nous</a>
+</div>
+</div>
+
+</div>
+</section>
+
+<footer class="footer">
+✔ Compatible Tuya – Google Home – Alexa<br>
+✔ Aucun abonnement – 100 % local<br><br>
+Contact : contact@maisonconnect.fr – 06 49 08 08 00<br>
+© MaisonConnect – Domotique & automatisation habitat
+</footer>
+
+</div>
+
+<script>
+const prix={v:40,l:60,t:149}; // prix client pour devis
+
+function chg(id,val){
+  let el=document.getElementById(id);
+  let v=parseInt(el.innerText)+val;
+  if(v<0) v=0;
+  el.innerText=v;
+  calc();
+}
+
+function calc(){
+  document.getElementById('tot1').innerText=89+v('v1')*prix.v+v('l1')*prix.l+v('t1')*prix.t;
+  document.getElementById('tot2').innerText=229+v('v2')*prix.v+v('l2')*prix.l+v('t2')*prix.t;
+  document.getElementById('tot3').innerText=349+v('v3')*prix.v+v('l3')*prix.l+v('t3')*prix.t;
+}
+
+function v(id){return parseInt(document.getElementById(id).innerText)}
+
+async function pdf(pack,base,vId,lId,tId,totId){
+  const {jsPDF}=window.jspdf;
+  let d=new jsPDF();
+  let pageWidth=d.internal.pageSize.width;
+
+  // titre centré
+  d.setFontSize(16);
+  let title="MaisonConnect – Devis Domotique et Modules Connectés";
+  let titleWidth=d.getTextWidth(title);
+  d.text(title,(pageWidth-titleWidth)/2,20);
+
+  let y=30;
+  d.setFontSize(12);
+  d.text("Pack sélectionné : "+pack,20,y);
+  y+=8;
+
+  // Éléments inclus
+  let packText='';
+  if(pack=='Pack Volet Essentiel'){packText='1 module volet connecté Tuya\nInstallation complète\nApplication mobile\nAutomatisations complètes';}
+  if(pack=='Pack Volets Confort'){packText='3 modules volets\nInstallation complète\nApplication mobile\nAutomatisations complètes';}
+  if(pack=='Pack Maison Connectée'){packText='3 modules lumière\n2 modules volets\nApplication mobile\nAutomatisations complètes';}
+  d.text("Éléments inclus dans le pack :",20,y);
+  y+=6;
+  packText.split('\n').forEach(line=>{d.text("- "+line,22,y);y+=6;});
+
+  // Options
+  let vq=v(vId), lq=v(lId), tq=v(tId);
+  if(vq>0){ d.text("Module(s) volet supplémentaire x"+vq+" : "+(vq*prix.v)+" €",20,y); y+=6; }
+  if(lq>0){ d.text("Module(s) lumière x"+lq+" : "+(lq*prix.l)+" €",20,y); y+=6; }
+  if(tq>0){ d.text("Tablette murale x"+tq+" : "+(tq*prix.t)+" €",20,y); y+=6; }
+
+  y+=6;
+  d.setFontSize(14);
+  d.text("TOTAL : "+document.getElementById(totId).innerText+" €",20,y);
+  y+=10;
+
+  d.setFontSize(10);
+  d.text("MaisonConnect assure un confort et une sécurité optimisés grâce à des modules fiables et une installation professionnelle",20,y);
+  y+=8;
+  d.text("Contact : contact@maisonconnect.fr – 06 49 08 08 00",20,y);
+
+  d.save("devis_maisonconnect.pdf");
+}
+</script>
+
+</body>
+</html>
